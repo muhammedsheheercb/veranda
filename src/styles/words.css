@@ -1,0 +1,43 @@
+@media (prefers-reduced-motion: no-preference) {
+  .marquee {
+    animation: 32s linear infinite glide;
+  }
+  .marquee:hover,
+  .marquee:active {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes glide {
+  to {
+    transform: translate(-50%);
+  }
+}
+
+.words .word-neon {
+  color: #1d1240;
+  -webkit-text-stroke: 3px #be70ffc7;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 18px #9c30f099,
+    0 0 44px #9c30f066;
+}
+
+.words .script {
+  color: #f6e9ff;
+  text-shadow:
+    0 0 8px #be70ffe6,
+    0 0 26px #9c30f0bf;
+}
+
+.words .marquee {
+  will-change: transform;
+  margin-block: -2rem;
+  padding-block: 2rem;
+}
+
+.words.glow {
+  background:
+    radial-gradient(55% 48% at 50% 50%, #9c30f024, transparent),
+    var(--color-night);
+}

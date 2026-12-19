@@ -1,0 +1,17 @@
+.neon-tile {
+  background:
+    radial-gradient(80% 60% at 50% 45%, #8cacc066, transparent),
+    var(--color-night-2);
+}
+
+.neon-tile:after {
+  content: "";
+  border: 1px solid color-mix(in oklab, var(--color-neon) 55%, transparent);
+  border-radius: 50%;
+  position: absolute;
+  inset: 8%;
+}
+
+.neon-tile:after {
+  box-shadow: none;
+}

@@ -1,0 +1,94 @@
+@keyframes flicker {
+  0%,
+  18% {
+    opacity: 0.12;
+  }
+  24% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0.55;
+  }
+  60%,
+  to {
+    opacity: 1;
+  }
+}
+
+footer {
+  --color-linen: #f6efe2;
+  --color-mist: #aebcd9;
+  --color-neon: #bacdd9;
+  color: var(--color-linen);
+  background:
+    radial-gradient(60% 35% at 18% 0, #6e94ac59, #0000 75%),
+    radial-gradient(55% 30% at 50% 78%, #2e8fff38, #0000 75%),
+    linear-gradient(#2b436b, #16213f 55%, #0b1226);
+}
+
+.neon-mark {
+  width: 120%;
+  max-width: none;
+  height: auto;
+  margin: -10%;
+  display: block;
+}
+
+.motion .wordmark .neon-mark {
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+
+.motion .wordmark.in .neon-mark {
+  opacity: 1;
+}
+
+footer {
+  position: relative;
+}
+
+footer:before {
+  content: "";
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--violet) 25%,
+    #f0ddff 50%,
+    var(--violet) 75%,
+    transparent
+  );
+  width: min(72%, 52rem);
+  height: 1px;
+  box-shadow: 0 0 12px 1px var(--violet-glow);
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50%;
+}
+
+footer .border-t {
+  border-color: var(--violet-line);
+}
+
+.motion .live-dot {
+  animation: 1.8s ease-in-out infinite live;
+}
+
+@keyframes live {
+  50% {
+    opacity: 0.35;
+    transform: scale(1.4);
+  }
+}
+
+.motion .wordmark.in .neon-mark {
+  animation: 2.2s ease-out both flicker;
+}

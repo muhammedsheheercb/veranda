@@ -1,0 +1,442 @@
+.taste {
+  background: var(--color-night);
+  color: var(--color-linen);
+}
+
+:is(.shorewalk, .taste) :is(.script, .eyebrow, .sign) {
+  text-shadow: none;
+}
+
+.slide-over > section:first-child {
+  position: sticky;
+  top: 0;
+}
+
+.taste {
+  z-index: 2;
+  background: 0 0;
+  margin-top: 18svh;
+  position: relative;
+  overflow-x: clip;
+}
+
+.taste-dome {
+  background: var(--color-night);
+  text-align: center;
+  width: 140%;
+  min-height: 62svh;
+  color: var(--color-linen);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  margin-left: -20%;
+  padding: 9.5rem 20% 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.taste-dome h2 {
+  font-size: 3.5rem;
+  line-height: 0.95;
+}
+
+.taste-dome .script {
+  margin-top: 0;
+  font-size: 4rem;
+}
+
+.taste-crown {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50%;
+}
+
+.taste-crown img {
+  width: 6.5rem;
+  height: auto;
+}
+
+.taste-crown img:last-child {
+  scale: -1 1;
+}
+
+.taste-run {
+  --p: 1;
+  background: var(--color-night);
+  color: var(--color-linen);
+}
+
+.taste-stage {
+  place-items: center;
+  height: 100svh;
+  min-height: 38rem;
+  padding-top: 3rem;
+  display: grid;
+  position: relative;
+  overflow: hidden;
+}
+
+.motion .taste-run {
+  height: 260svh;
+}
+
+.motion .taste-stage {
+  position: sticky;
+  top: 0;
+}
+
+.taste-card {
+  --t: clamp(0, (var(--p) - 0.06) * 2.6, 1);
+  width: 36vw;
+  max-width: 14rem;
+  translate: calc(var(--x) * var(--t)) calc(var(--y) * var(--t));
+  rotate: calc(var(--r0) * (1 - var(--t)) + var(--r) * var(--t));
+  position: absolute;
+}
+
+.taste-card figure {
+  margin: 0;
+}
+
+.taste-card figcaption {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+  opacity: var(--t);
+  margin-top: 0.5rem;
+  font-size: 0.58rem;
+}
+
+.taste-card-0 {
+  --x: -26vw;
+  --y: -29svh;
+  --r: -3deg;
+  --r0: -11deg;
+  z-index: 1;
+}
+
+.taste-card-1 {
+  --x: 26vw;
+  --y: -31svh;
+  --r: 2deg;
+  --r0: 9deg;
+  z-index: 2;
+}
+
+.taste-card-2 {
+  --x: -25vw;
+  --y: 29svh;
+  --r: 1.5deg;
+  --r0: 14deg;
+  z-index: 3;
+}
+
+.taste-card-3 {
+  --x: 26vw;
+  --y: 27svh;
+  --r: -2deg;
+  --r0: -4deg;
+  z-index: 4;
+}
+
+.taste-words {
+  text-align: center;
+  max-width: 21rem;
+  padding-inline: 1.25rem;
+}
+
+.taste-line {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 1.9rem;
+  line-height: 1.05;
+}
+
+.taste-line span {
+  --o: clamp(0, (var(--p) - 0.4 - var(--i) * 0.025) * 12, 1);
+  opacity: var(--o);
+  filter: blur(calc((1 - var(--o)) * 7px));
+}
+
+.taste-body {
+  color: var(--color-mist);
+  opacity: clamp(0, (var(--p) - 0.62) * 9, 1);
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+}
+
+.taste-also {
+  display: none;
+}
+
+.taste-button {
+  border: 1px solid color-mix(in oklab, var(--color-linen) 35%, transparent);
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  padding-inline: 1.4rem;
+  display: inline-flex;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: clamp(0, (var(--p) - 0.72) * 9, 1);
+  border-radius: 999px;
+  font-size: 0.65rem;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.taste-button:hover {
+  background: var(--color-linen);
+  color: var(--color-night);
+}
+
+@media (min-width: 768px) {
+  .taste-dome {
+    width: 100%;
+    min-height: min(100svh, 56vw);
+    margin: 0;
+    padding: 14rem 0 2rem;
+  }
+  .taste-dome h2,
+  .taste-dome .script {
+    font-size: 6rem;
+  }
+  .taste-crown img {
+    width: 13rem;
+  }
+  .taste-card {
+    width: min(15vw, 24svh);
+  }
+  .taste-card-0 {
+    --x: -35vw;
+    --y: -22svh;
+  }
+  .taste-card-1 {
+    --x: 35vw;
+    --y: -23svh;
+  }
+  .taste-card-2 {
+    --x: -33vw;
+    --y: 24svh;
+  }
+  .taste-card-3 {
+    --x: 34vw;
+    --y: 23svh;
+  }
+  .taste-words {
+    max-width: 40rem;
+  }
+  .taste-line {
+    font-size: 3.4rem;
+  }
+  .taste-body {
+    max-width: 34ch;
+    margin: 1.25rem auto 0;
+    font-size: 1rem;
+  }
+  .taste-also {
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-mist);
+    opacity: clamp(0, (var(--p) - 0.68) * 9, 1);
+    margin-top: 1.25rem;
+    font-size: 0.68rem;
+    display: block;
+  }
+  .taste-button {
+    justify-content: center;
+    width: 7rem;
+    height: 7rem;
+    margin-top: 1.5rem;
+    padding: 0 1rem;
+    line-height: 1.6;
+  }
+}
+
+.taste-dome {
+  min-height: 0;
+  padding-bottom: 14svh;
+}
+
+.taste-run {
+  margin-top: -14svh;
+  position: relative;
+}
+
+.taste-card {
+  width: 36vw;
+  max-width: 15rem;
+}
+
+.taste-card-0 {
+  --y: -30svh;
+}
+
+.taste-card-1 {
+  --y: -31svh;
+}
+
+.taste-card-2 {
+  --y: 29svh;
+}
+
+.taste-card-3 {
+  --y: 28svh;
+}
+
+.taste-line {
+  font-size: 1.7rem;
+}
+
+.taste-button {
+  background: var(--color-linen);
+  width: auto;
+  height: auto;
+  min-height: 3.25rem;
+  color: var(--color-night);
+  border: 0;
+  border-radius: 999px;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+  padding-inline: 1.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition:
+    translate 0.3s,
+    box-shadow 0.3s;
+  position: relative;
+  box-shadow:
+    0 14px 30px -12px #16213fb3,
+    0 0 22px -6px #6e94ace6;
+}
+
+.taste-button:before {
+  content: "";
+  border: 1px solid color-mix(in oklab, var(--color-neon) 70%, transparent);
+  position: absolute;
+  inset: -0.4rem;
+  border-radius: inherit;
+}
+
+.taste-button svg {
+  fill: #3a617a;
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.taste-button:hover {
+  background: var(--color-linen);
+  color: var(--color-night);
+  translate: 0 -2px;
+  box-shadow:
+    0 18px 34px -12px #000c,
+    0 0 30px -4px #6e94ac;
+}
+
+@media (min-width: 768px) {
+  .taste-dome {
+    min-height: 0;
+    padding-bottom: 16svh;
+  }
+  .taste-run {
+    margin-top: -16svh;
+  }
+  .taste-card {
+    width: min(19vw, 31svh);
+    max-width: 20rem;
+  }
+  .taste-card-0 {
+    --x: -34vw;
+    --y: -22svh;
+  }
+  .taste-card-1 {
+    --x: 34vw;
+    --y: -23svh;
+  }
+  .taste-card-2 {
+    --x: -33vw;
+    --y: 24svh;
+  }
+  .taste-card-3 {
+    --x: 33vw;
+    --y: 23svh;
+  }
+  .taste-line {
+    font-size: 3.2rem;
+  }
+  .taste-words {
+    max-width: 36rem;
+  }
+  .taste-button {
+    min-height: 3.75rem;
+    margin-top: 1.75rem;
+    padding-inline: 2.4rem;
+    font-size: 0.8rem;
+  }
+}
+
+.taste-run {
+  background: linear-gradient(
+    transparent calc(14svh - 1px),
+    var(--color-night) 0
+  );
+}
+
+@media (min-width: 768px) {
+  .taste-run {
+    background: linear-gradient(
+      transparent calc(16svh - 1px),
+      var(--color-night) 0
+    );
+  }
+}
+
+.taste-card figure > div {
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .taste-card figure > div {
+    border-radius: 2.25rem;
+  }
+}
+
+.taste {
+  --color-night: #f6efe2;
+  --color-night-2: #bacdd9;
+  --color-linen: #16213f;
+  --color-mist: #4c5675;
+  --color-neon: #3a617a;
+}
+
+.taste-button svg {
+  fill: #bacdd9;
+}
+
+.taste-card figure > div {
+  box-shadow: 0 22px 36px -20px #16213f8c;
+}
+
+@media (max-width: 767px) {
+  .taste-stage {
+    padding-top: 0.25rem;
+  }
+  .taste-card {
+    --w: min(44vw, calc((100svh - 384px) / 2));
+    width: var(--w);
+    max-width: 15rem;
+  }
+  .taste-card figure > div {
+    aspect-ratio: 1;
+  }
+  .taste-card-0,
+  .taste-card-1 {
+    --y: calc(-116px - var(--w) / 2);
+  }
+  .taste-card-2,
+  .taste-card-3 {
+    --y: calc(116px + var(--w) / 2);
+  }
+}

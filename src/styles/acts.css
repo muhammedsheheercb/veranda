@@ -1,0 +1,362 @@
+.act-name,
+.act-num {
+  text-shadow: none;
+}
+
+.acts-tabs li i,
+.acts-tabs li i:after {
+  box-shadow: none;
+}
+
+.acts-eyebrow > span {
+  background: var(--violet);
+  box-shadow: 0 0 8px 1px var(--violet-glow);
+}
+
+.act-card {
+  border: 1px solid var(--violet-line);
+  box-shadow: 0 0 22px -10px var(--violet-glow);
+}
+
+@media (max-width: 767px) {
+  .motion .act-num {
+    font-size: 2.75rem;
+  }
+  .motion .act-name {
+    font-size: 3.75rem;
+  }
+  .motion .act-note {
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+  }
+  .motion .act-link {
+    margin-top: 0.75rem;
+  }
+  .motion .act-card {
+    width: 100%;
+    height: calc(100% - 1rem);
+  }
+}
+
+.acts-pin {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 5rem 1.25rem 3rem;
+}
+
+.act {
+  gap: 1.5rem;
+  margin-top: 3rem;
+  display: grid;
+}
+
+.act-ghost,
+.acts-tabs,
+.acts-stamp {
+  display: none;
+}
+
+.act-num {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.act-name {
+  text-transform: uppercase;
+  color: var(--color-neon);
+  font-size: 5rem;
+  line-height: 0.9;
+}
+
+.act-note {
+  max-width: 36ch;
+  color: var(--color-mist);
+  margin-top: 0.75rem;
+}
+
+.act-link {
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+}
+
+.act-card {
+  aspect-ratio: 4 / 5;
+  border: 1px solid color-mix(in srgb, var(--color-neon) 35%, transparent);
+  border-radius: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 50px -28px #16213f8c;
+}
+
+.act-card figcaption {
+  background: linear-gradient(#0000, #070d22e6);
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 3rem 1.25rem 1rem;
+  display: flex;
+  position: absolute;
+  inset: auto 0 0;
+}
+
+@media (min-width: 768px) {
+  .acts-pin {
+    padding-inline: 2rem;
+  }
+  .act {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+  }
+  .act-name {
+    font-size: 11rem;
+  }
+  .act-num {
+    font-size: 6rem;
+  }
+  .act-note {
+    font-size: 1.125rem;
+  }
+  .act-card {
+    justify-self: center;
+    width: 100%;
+    max-width: 28rem;
+  }
+}
+
+.motion .acts {
+  height: 340svh;
+}
+
+.motion .acts-pin {
+  height: 100svh;
+  min-height: 36rem;
+  padding-block: 5.25rem calc(5rem + env(safe-area-inset-bottom));
+  flex-direction: column;
+  display: flex;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+
+.motion .acts-stage {
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.75rem;
+  position: relative;
+  overflow: visible clip;
+}
+
+.motion .act {
+  pointer-events: none;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0;
+  position: absolute;
+  inset: 0;
+}
+
+.motion .act.on {
+  pointer-events: auto;
+}
+
+.motion .act-words {
+  z-index: 1;
+  position: relative;
+}
+
+.motion .act-words > * {
+  opacity: 0;
+  transition:
+    opacity 0.35s,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(2.5rem);
+}
+
+.motion .act.past .act-words > * {
+  transform: translateY(-2.5rem);
+}
+
+.motion .act.on .act-words > * {
+  opacity: 1;
+  transition-delay: 0.12s;
+  transform: none;
+}
+
+.motion .act.on .act-words > :nth-child(2) {
+  transition-delay: 0.18s;
+}
+
+.motion .act.on .act-words > :nth-child(3) {
+  transition-delay: 0.24s;
+}
+
+.motion .act-ghost {
+  z-index: 0;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: #0000;
+  -webkit-text-stroke: 1px
+    color-mix(in srgb, var(--color-neon) 28%, transparent);
+  opacity: 0;
+  font-size: 38vw;
+  line-height: 0.8;
+  transition:
+    opacity 0.6s,
+    translate 1s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
+  position: absolute;
+  top: 30%;
+  left: 12%;
+  translate: 20% -50%;
+}
+
+.motion .act.on .act-ghost {
+  opacity: 1;
+  translate: calc(var(--p, 0) * -14%) -50%;
+}
+
+.motion .act-card {
+  z-index: 1;
+  aspect-ratio: auto;
+  justify-self: center;
+  width: min(100%, 22rem);
+  height: calc(100% - 2.5rem);
+  transition:
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.5s,
+    opacity 0.5s;
+  transform: translateY(115svh) rotate(9deg);
+}
+
+.motion .act.on .act-card {
+  transform: rotate(-3deg);
+}
+
+.motion .act.on + .act .act-card {
+  transform: translateY(calc(100% + 1rem)) rotate(4deg);
+}
+
+.motion .act.past .act-card {
+  opacity: 0;
+  transform: translateY(-8%) scale(0.9) rotate(-9deg);
+}
+
+.motion .acts-stamp {
+  z-index: 2;
+  pointer-events: none;
+  width: 8rem;
+  rotate: calc(var(--p, 0) * 40deg - 8deg);
+  display: block;
+  position: absolute;
+  top: 1rem;
+  right: -0.5rem;
+}
+
+.motion .acts-tabs {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-mist) 55%, transparent);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+  font-size: 0.65rem;
+  display: grid;
+}
+
+.acts-tabs li {
+  grid-template-columns: 1fr auto;
+  row-gap: 0.5rem;
+  display: grid;
+}
+
+.acts-tabs i {
+  background: color-mix(in srgb, var(--color-linen) 18%, transparent);
+  grid-column: 1 / -1;
+  height: 1px;
+}
+
+.acts-tabs li.on,
+.acts-tabs li.past {
+  color: var(--color-linen);
+}
+
+.acts-tabs li.on i,
+.acts-tabs li.past i {
+  background: var(--color-neon);
+}
+
+@media (min-width: 768px) {
+  .motion .act {
+    grid-template-rows: minmax(0, 1fr);
+    gap: 4rem;
+  }
+  .motion .act-card {
+    align-self: start;
+    width: min(100%, 27rem);
+    height: min(100% - 3rem, 36rem);
+    margin-top: 1rem;
+  }
+  .motion .act-ghost {
+    font-size: 24vw;
+    top: 50%;
+  }
+  .motion .acts-stamp {
+    width: 11rem;
+    right: 4%;
+  }
+}
+
+.motion .act-ghost {
+  color: #1d1240;
+  -webkit-text-stroke: 3px #be70ff9e;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 22px #9c30f08c,
+    0 0 64px #9c30f066;
+  will-change: translate, opacity;
+}
+
+.motion .act[data-i] .act-ghost {
+  color: var(--ghost-fill);
+  -webkit-text-stroke-color: rgb(var(--ghost) / 0.38);
+  text-shadow:
+    0 0 16px rgb(var(--ghost) / 0.22),
+    0 0 44px rgb(var(--ghost) / 0.12);
+}
+
+.act[data-i="0"] {
+  --ghost: 60 235 170;
+  --ghost-fill: #0b2429;
+}
+
+.act[data-i="1"] {
+  --ghost: 255 128 40;
+  --ghost-fill: #2a1514;
+}
+
+.act[data-i="2"] {
+  --ghost: 255 70 160;
+  --ghost-fill: #2a0f2c;
+}
+
+.act-card figcaption > span:last-child {
+  white-space: nowrap;
+  flex: none;
+}
+
+@media (max-width: 767px) {
+  .motion .act-ghost {
+    font-size: 34vw;
+    top: 3.5rem;
+    left: auto;
+    right: -1.25rem;
+    translate: 80% -50%;
+  }
+  .motion .act.on .act-ghost {
+    translate: 28% -50%;
+  }
+  .motion .acts-stamp {
+    display: none;
+  }
+}

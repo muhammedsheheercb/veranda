@@ -1,0 +1,322 @@
+.shorewalk .walk-pin {
+  background: radial-gradient(60% 55% at 8% 12%, #6e94ac33, #0000 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+.motion .shorewalk .walk-pin {
+  position: sticky;
+  overflow: clip;
+}
+
+.shorewalk .walk-track {
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .shorewalk .walk-track {
+    gap: 6rem;
+  }
+}
+
+.shore-frame {
+  padding: 0.9rem 0.9rem 0;
+  position: relative;
+}
+
+.shore-frame:before {
+  content: "";
+  border: 1px solid color-mix(in oklab, var(--color-neon) 40%, transparent);
+  position: absolute;
+  inset: 0 0 -0.9rem;
+  border-radius: 999px 999px 0 0;
+  box-shadow: 0 0 16px -6px #6e94accc;
+}
+
+.shore-photo {
+  height: min(42svh, 28rem);
+}
+
+@media (min-width: 768px) {
+  .shore-low {
+    margin-top: 3rem;
+  }
+  .shore-photo {
+    height: min(52svh, 30rem);
+  }
+}
+
+.motion .shorewalk .walk-rail.shore-rail {
+  border: 1px solid color-mix(in oklab, var(--color-neon) 30%, transparent);
+  border-radius: 999px;
+  align-self: center;
+  width: min(90vw, 34rem);
+  margin: 1.25rem 0 0;
+  padding: 0.8rem 1.5rem;
+  text-transform: uppercase;
+  background: #141e38d9;
+  font-size: 0.65rem;
+}
+
+.shore-rail i {
+  position: relative;
+}
+
+.shorewalk .shore-rail.walk-rail i {
+  background: #1b5cb059;
+}
+
+.shore-rail.walk-rail b {
+  top: calc(50% - 0.325rem);
+  left: calc(var(--p, 0) * 100% - 0.325rem);
+  width: 0.65rem;
+  height: 0.65rem;
+  box-shadow: 0 0 12px 2px var(--color-neon);
+  border-radius: 99px;
+  position: absolute;
+  transform: none;
+}
+
+.petal {
+  background: var(--color-neon);
+  opacity: 0.6;
+  pointer-events: none;
+  border-radius: 60% 0;
+  width: 0.45rem;
+  height: 0.7rem;
+  display: none;
+  position: absolute;
+  top: -2rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .petal {
+    animation: 12s linear infinite fall;
+    display: block;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translate(50px, 105svh) rotate(520deg);
+  }
+}
+
+.shorewalk {
+  background: var(--color-night);
+  color: var(--color-linen);
+}
+
+.shorewalk .walk-pin {
+  background: radial-gradient(60% 55% at 12% 20%, #5078aa38, #0000 70%);
+}
+
+.shorewalk .rule,
+.shorewalk .shore-frame:before,
+.shorewalk .shore-rail.walk-rail b {
+  box-shadow: none;
+}
+
+.motion .shorewalk .walk-rail.shore-rail {
+  background: #141e38e6;
+}
+
+.shorewalk .petal {
+  opacity: 0.75;
+  background: #d81b72;
+}
+
+.shorewalk h2 {
+  font-size: 3.25rem;
+}
+
+.shorewalk h2 .script {
+  font-size: 3.5rem;
+}
+
+.shore-stage {
+  flex-direction: column;
+  gap: 0.75rem;
+  display: flex;
+}
+
+.shore-window {
+  min-width: 0;
+}
+
+.motion .shore-window {
+  overflow-x: clip;
+}
+
+.shorewalk .shore-photo {
+  height: min(25svh, 16rem);
+}
+
+.bougainvillea {
+  aspect-ratio: 1000 / 1082;
+  flex: none;
+  align-self: flex-start;
+  height: min(23svh, 16rem);
+  position: relative;
+}
+
+.breeze canvas {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.breeze[data-breeze] canvas {
+  opacity: 1;
+}
+
+.breeze[data-breeze] img {
+  visibility: hidden;
+}
+
+.bougainvillea-hang {
+  z-index: 3;
+  aspect-ratio: 900 / 799;
+  pointer-events: none;
+  width: 9.5rem;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+@media (min-width: 768px) {
+  .bougainvillea-hang {
+    width: min(19vw, 17rem);
+  }
+  .shore-stage {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+  }
+  .shore-window {
+    flex: 1;
+  }
+  .bougainvillea {
+    align-self: flex-end;
+    height: min(68svh, 40rem, 44vw);
+  }
+  .shorewalk .shore-photo {
+    height: min(52svh, 30rem);
+  }
+  .shorewalk h2,
+  .shorewalk h2 .script {
+    font-size: 5.5rem;
+  }
+}
+
+.shore-blur {
+  display: none;
+}
+
+.motion .shore-window {
+  -webkit-mask-image: linear-gradient(90deg, #0000, #000 2rem);
+  mask-image: linear-gradient(90deg, #0000, #000 2rem);
+}
+
+@media (min-width: 768px) {
+  .motion .shorewalk .bougainvillea {
+    z-index: 2;
+  }
+  .motion .shore-window {
+    margin-left: -7rem;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #0000 5rem,
+      #0006 11.5rem,
+      #000 19rem
+    );
+    mask-image: linear-gradient(90deg, #0000 5rem, #0006 11.5rem, #000 19rem);
+  }
+  .motion .shore-window .walk-track {
+    padding-left: 20rem;
+  }
+  .motion .shore-blur {
+    z-index: 1;
+    pointer-events: none;
+    align-self: stretch;
+    width: 0;
+    display: block;
+    position: relative;
+  }
+  .motion .shore-blur:before,
+  .motion .shore-blur:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -3rem;
+  }
+  .motion .shore-blur:before {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    width: 14rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 40%, #0000);
+    mask-image: linear-gradient(90deg, #000 40%, #0000);
+  }
+  .motion .shore-blur:after {
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    width: 10rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 45%, #0000);
+    mask-image: linear-gradient(90deg, #000 45%, #0000);
+  }
+}
+
+.shorewalk {
+  color: var(--color-linen);
+}
+
+.hero-flowers .breeze {
+  position: relative;
+}
+
+@media (max-width: 767px) {
+  .shorewalk .shore-stage > .bougainvillea {
+    display: none;
+  }
+  .shorewalk .shore-gate-slide .bougainvillea {
+    width: 100%;
+    height: auto;
+  }
+  .shorewalk .shore-photo {
+    height: min(40svh, 22rem);
+  }
+  .shorewalk .walk-track > ol > li {
+    width: 82vw;
+  }
+}
+
+@media (max-width: 767px) {
+  .motion .shorewalk .shore-window {
+    -webkit-mask-image: linear-gradient(90deg, #0000, #000 1rem);
+    mask-image: linear-gradient(90deg, #0000, #000 1rem);
+  }
+}
+
+@media (max-width: 767px) and (max-height: 740px) {
+  .shorewalk .shore-photo {
+    height: 36svh;
+  }
+}
+
+@media (max-width: 767px) {
+  .shorewalk .shore-gate-slide {
+    margin-left: calc(-1.25rem - 3vw);
+  }
+  .motion .shorewalk .shore-window {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .motion .shorewalk .bougainvillea-hang {
+    --in: clamp(0, calc((var(--p, 0) - 0.09) * 9), 1);
+    opacity: var(--in);
+    translate: calc((1 - var(--in)) * 45%) calc((1 - var(--in)) * -45%);
+  }
+}

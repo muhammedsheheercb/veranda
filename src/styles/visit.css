@@ -1,0 +1,65 @@
+#visit {
+  position: relative;
+}
+
+#visit:before {
+  content: "";
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--violet) 25%,
+    #f0ddff 50%,
+    var(--violet) 75%,
+    transparent
+  );
+  width: min(72%, 52rem);
+  height: 1px;
+  box-shadow: 0 0 12px 1px var(--violet-glow);
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50%;
+}
+
+.motion #visit [data-reveal] dl > div {
+  opacity: 0;
+  transition:
+    opacity 0.6s ease var(--d),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d);
+  transform: translate(-24px);
+}
+
+.motion #visit [data-reveal].in dl > div {
+  opacity: 1;
+  transform: none;
+}
+
+#visit dl > div:first-child {
+  --d: 0.15s;
+}
+
+#visit dl > div:nth-child(2) {
+  --d: 0.25s;
+}
+
+#visit dl > div:nth-child(3) {
+  --d: 0.35s;
+}
+
+#visit dl > div:nth-child(4) {
+  --d: 0.45s;
+}
+
+#visit dl > div:nth-child(5) {
+  --d: 0.55s;
+}
+
+#visit dl > div:nth-child(6) {
+  --d: 0.65s;
+}
+
+#visit dl > div:nth-child(7) {
+  --d: 0.75s;
+}

@@ -1,0 +1,37 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# production
+build/
+*.tsbuildinfo
+
+# environment
+.env*
+!.env.example
+
+# logs and debug
+*.log*
+
+# editors and OS
+.DS_Store
+.idea/
+.vscode/
+
+# vercel
+.vercel/
+
+# tests and browser automation
+coverage/
+playwright-report/
+test-results/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# local Claude Code settings
+.claude/settings.local.json

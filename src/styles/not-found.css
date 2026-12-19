@@ -1,0 +1,125 @@
+/* 404: not part of the reference, built from its own lamp, flowers, type and neon. */
+.lost {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: max(100svh, 42rem);
+  padding: 0 1.25rem 7rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.lost-flowers {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  width: 8rem;
+  aspect-ratio: 900 / 799;
+  pointer-events: none;
+}
+
+.lost-flowers .breeze {
+  position: relative;
+}
+
+.lost-flowers-left {
+  left: 0;
+  scale: -1 1;
+}
+
+.lost-flowers-right {
+  right: 0;
+}
+
+.lost-light {
+  width: min(12.5rem, 28svh);
+  margin-top: 4.5rem;
+  filter: brightness(0.4) saturate(0.7);
+}
+
+.lost-words {
+  position: relative;
+  z-index: 2;
+  margin-block: auto;
+  padding-top: 2rem;
+}
+
+.lost-title {
+  margin-top: 1rem;
+  font-size: min(14vw, 3.8rem);
+  line-height: 0.92;
+}
+
+.lost-title .script {
+  margin-top: -0.1em;
+  font-size: 1.15em;
+  line-height: 1.1;
+  color: #f6ecff;
+  -webkit-text-stroke: 0.6px #e3c4ff;
+  text-shadow:
+    0 0 4px #fff,
+    0 0 12px var(--violet),
+    0 0 26px var(--violet),
+    0 0 52px var(--violet-glow);
+}
+
+.lost-note {
+  max-width: 36ch;
+  margin: 1.25rem auto 0;
+  color: var(--color-mist);
+}
+
+.lost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .lost {
+    padding-bottom: 4rem;
+  }
+  .lost-flowers {
+    width: min(21vw, 36svh, 20rem);
+  }
+  .lost-light {
+    width: min(19rem, 34svh);
+  }
+  .lost-title {
+    font-size: min(8vw, 14svh);
+  }
+  .lost-note {
+    margin-top: 2.25rem;
+    font-size: 1.125rem;
+  }
+}
+
+/* The lamp tries to catch, then gives up. */
+@media (prefers-reduced-motion: no-preference) {
+  .lost-light {
+    animation:
+      7s ease-in-out infinite alternate sway,
+      9s linear 1.5s infinite lamp-fail;
+  }
+}
+
+@keyframes lamp-fail {
+  0%,
+  4%,
+  7%,
+  22%,
+  100% {
+    filter: brightness(0.4) saturate(0.7);
+  }
+  2%,
+  5.5% {
+    filter: brightness(0.95);
+  }
+  9%,
+  18% {
+    filter: brightness(1.05);
+  }
+}

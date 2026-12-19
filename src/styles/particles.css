@@ -1,0 +1,89 @@
+.particles {
+  display: none;
+}
+
+.motion .particles {
+  z-index: 15;
+  pointer-events: none;
+  display: block;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.particles i {
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  position: absolute;
+}
+
+.particles .p-petal {
+  width: calc(0.7rem * var(--s));
+  height: calc(1rem * var(--s));
+  background: linear-gradient(135deg, #f471a8, #c2145f);
+  border-radius: 70% 0;
+  animation-name: petal-down;
+  top: -2rem;
+}
+
+.particles .p-ember {
+  width: calc(0.35rem * var(--s));
+  height: calc(0.35rem * var(--s));
+  background: radial-gradient(
+    closest-side,
+    #fff1c4 20%,
+    #ffa63d 50%,
+    #ff5a1400
+  );
+  border-radius: 99px;
+  animation-name: ember-up;
+  bottom: -1rem;
+}
+
+@keyframes petal-down {
+  0% {
+    opacity: 0;
+    transform: translate(0) rotate(0);
+  }
+  8%,
+  85% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(var(--x), 52svh) rotate(240deg) rotateX(60deg);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(106svh) rotate(520deg);
+  }
+}
+
+@keyframes ember-up {
+  0% {
+    opacity: 0;
+    transform: translate(0);
+  }
+  12% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.45;
+  }
+  45% {
+    transform: translate(var(--x), -42svh) scale(0.9);
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-92svh) scale(0.35);
+  }
+}
+
+@media (max-width: 767px) {
+  .motion .particles i:nth-of-type(2n),
+  .hero-petals i:nth-of-type(2n),
+  .shorewalk i.petal:nth-of-type(2n),
+  .room-air i:nth-of-type(2n) {
+    display: none;
+  }
+}

@@ -1,0 +1,92 @@
+.motion .light-word {
+  opacity: clamp(0.14, calc(var(--p, 0) * (var(--n) + 2) - var(--i) - 1), 1);
+}
+
+.chandelier {
+  transform-origin: 50% 0;
+}
+
+.chandelier-glow {
+  background: radial-gradient(closest-side, #ffd68c52, #ffd68c1a 55%, #0000);
+  border-radius: 50%;
+  position: absolute;
+  inset: -18% -22%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chandelier {
+    animation: 7s ease-in-out infinite alternate sway;
+  }
+  .chandelier-glow {
+    animation: 3.6s ease-in-out infinite alternate breathe;
+  }
+}
+
+@keyframes sway {
+  0% {
+    rotate: -1.6deg;
+  }
+  to {
+    rotate: 1.6deg;
+  }
+}
+
+.statement-night {
+  --color-night: #070d22;
+  --color-linen: #eef3fb;
+  background: var(--color-night);
+  color: var(--color-linen);
+}
+
+.statement-night .cta {
+  color: #16213f;
+  background: #f6efe2;
+  outline-color: #d6b262d9;
+  box-shadow: 0 0 28px -6px #ffd68cb3;
+}
+
+.statement-night .cta:before {
+  color: #3a617a;
+}
+
+.statement-night .cta.cta-alt {
+  color: #f6efe2;
+  background: 0 0;
+  border-color: #f6efe2;
+}
+
+.statement-neon {
+  color: #f6e9ff;
+  text-shadow:
+    0 0 6px #be70fff2,
+    0 0 18px #9c30f0d9,
+    0 0 46px #9c30f099;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .statement-neon {
+    animation: 4.5s linear infinite neon-blink;
+  }
+}
+
+@keyframes neon-blink {
+  0%,
+  6%,
+  9%,
+  12%,
+  58%,
+  66%,
+  to {
+    opacity: 1;
+  }
+  7.5% {
+    opacity: 0.25;
+  }
+  10.5% {
+    opacity: 0.45;
+  }
+  61% {
+    opacity: 0.2;
+  }
+}

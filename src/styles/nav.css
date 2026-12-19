@@ -1,0 +1,66 @@
+.nav-pill {
+  border: 1px solid color-mix(in oklab, var(--color-neon) 35%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: #0e152a99;
+  transition:
+    background-color 0.4s,
+    box-shadow 0.4s;
+}
+
+header[data-solid] .nav-pill {
+  background: #0e152af0;
+  box-shadow:
+    0 10px 30px -10px #000c,
+    0 0 18px -8px #6e94accc;
+}
+
+.nav-pill,
+header[data-solid] .nav-pill {
+  --color-neon: #f4eee1;
+  background: #0e152a;
+  border-color: #0000;
+}
+
+header[data-solid] .nav-pill {
+  box-shadow: 0 10px 26px -14px #000000b3;
+}
+
+.nav-pill,
+header[data-solid] .nav-pill {
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  background: #0e152a8c;
+  border-color: #bacdd93d;
+}
+
+header[data-solid] .nav-pill {
+  background: #0e152ad6;
+}
+
+.header-book {
+  min-width: 6.25rem;
+  padding-inline: 1.4rem;
+}
+
+@media (min-width: 768px) {
+  .header-book {
+    min-width: 8.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+.header-logo img {
+  width: 115px;
+  max-width: none;
+  height: auto;
+  margin: -12px -14px;
+  display: block;
+  translate: 0 3px;
+}
+
+@media (min-width: 768px) {
+  .header-logo img {
+    width: 128px;
+  }
+}

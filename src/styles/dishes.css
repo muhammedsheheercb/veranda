@@ -1,0 +1,35 @@
+.dish-arch {
+  border-radius: 50% 50% 1rem 1rem / 26% 26% 1rem 1rem;
+}
+
+.dish-track {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.dish-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (hover: hover) {
+  .dish-track {
+    cursor: grab;
+  }
+}
+
+.dish-track.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.dish-arch {
+  border: 1px solid var(--violet-line);
+  box-shadow: 0 0 22px -10px var(--violet-glow);
+}
+
+.dish-track + div .rounded-full {
+  background: var(--violet);
+  box-shadow: 0 0 8px 1px var(--violet-glow);
+}

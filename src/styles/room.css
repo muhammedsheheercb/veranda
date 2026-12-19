@@ -1,0 +1,363 @@
+.walk-pin {
+  padding-block: 3rem 4rem;
+}
+
+.walk-track {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding-inline: 1.25rem;
+  display: flex;
+  overflow-x: auto;
+}
+
+.walk-rail {
+  display: none;
+}
+
+.motion .walk-pin {
+  flex-direction: column;
+  justify-content: center;
+  height: calc(100svh - 4.5rem);
+  min-height: 34rem;
+  padding-block: 3.5rem 1rem;
+  display: flex;
+  position: sticky;
+  top: 0;
+  overflow: clip;
+}
+
+.motion .walk-track {
+  scroll-snap-type: none;
+  will-change: transform;
+  width: max-content;
+  overflow: visible;
+}
+
+.motion .walk-rail {
+  letter-spacing: 0.2em;
+  color: var(--color-mist);
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 1.25rem 0;
+  font-size: 0.75rem;
+  display: flex;
+}
+
+.walk-rail i {
+  background: #eef3fb26;
+  flex: 1;
+  height: 1px;
+}
+
+.walk-rail b {
+  background: var(--color-neon);
+  height: 100%;
+  box-shadow: 0 0 10px var(--color-neon);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .walk-track {
+    gap: 2.5rem;
+    padding-inline: 4rem;
+  }
+  .motion .walk-pin {
+    height: 100svh;
+  }
+  .motion .walk-rail {
+    margin-inline: 4rem;
+  }
+}
+
+.walk-rail b {
+  box-shadow: none;
+}
+
+.room-night {
+  --color-linen: #eef3fb;
+  --color-mist: #aebcd9;
+  --color-neon: #bacdd9;
+  color: var(--color-linen);
+  background:
+    radial-gradient(40rem 30rem at 100% 0, #ffcd7829, #0000 70%), #101a33;
+}
+
+.room-night .script {
+  color: var(--color-neon);
+}
+
+.room-light {
+  z-index: 2;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 0 18px #ffc86e73);
+  width: 9.5rem;
+  height: auto;
+  position: absolute;
+  top: 0;
+  right: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .room-light {
+    width: 22rem;
+    right: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .room-light {
+    animation: 7s ease-in-out infinite alternate sway;
+  }
+}
+
+.room-frame {
+  padding: 0.75rem 0.75rem 0.6rem;
+  position: relative;
+}
+
+.room-frame:before {
+  content: "";
+  pointer-events: none;
+  border: 1px solid #d6b262bf;
+  border-radius: 999px 999px 4px 4px;
+  position: absolute;
+  inset: 0;
+}
+
+.room-frame > i {
+  background: radial-gradient(circle, #f0c875 0 0.22rem, #0000 0.26rem);
+  border: 1px solid #d6b262d9;
+  border-radius: 99px;
+  width: 2.2rem;
+  height: 2.2rem;
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+}
+
+.room-air {
+  z-index: 3;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.room-air > div {
+  height: 100svh;
+  max-height: 100%;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+
+.room-air i {
+  opacity: 0.75;
+  background: #f5d68e;
+  border-radius: 99px;
+  position: absolute;
+  box-shadow:
+    0 0 10px 3px #f5c86e99,
+    0 0 24px 8px #f5c86e40;
+}
+
+.room-halo {
+  background: radial-gradient(closest-side, #ffd68c80, #ffc86e29 55%, #0000);
+  border-radius: 99px;
+  width: 22rem;
+  height: 22rem;
+  position: absolute;
+  top: -6rem;
+  right: -5rem;
+}
+
+.room-light {
+  filter: drop-shadow(0 0 8px #ffd68ce6) drop-shadow(0 0 26px #ffbe5aa6);
+  width: 8rem;
+}
+
+@media (min-width: 768px) {
+  .room-light {
+    width: min(18rem, 34svh);
+    right: 1.5rem;
+  }
+  .room-halo {
+    width: 34rem;
+    height: 34rem;
+    top: -9rem;
+    right: -7rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .room-halo {
+    animation: 3.6s ease-in-out infinite alternate breathe;
+  }
+  .room-air i {
+    animation-name: speck;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+}
+
+@keyframes speck {
+  0% {
+    opacity: 0.15;
+    translate: 0;
+  }
+  to {
+    opacity: 1;
+    translate: 1.8rem -3.2rem;
+  }
+}
+
+.room-night .cta {
+  color: #16213f;
+  background: #f6efe2;
+  outline-color: #d6b262d9;
+  box-shadow: 0 0 28px -6px #ffd68cb3;
+}
+
+.room-night .cta:before {
+  color: #3a617a;
+}
+
+.room-air i {
+  box-shadow:
+    0 0 6px 2px #f5c86e99,
+    0 0 12px 4px #f5c86e38;
+}
+
+.room-light {
+  pointer-events: auto;
+  transform-origin: 50% 0;
+  animation: none;
+}
+
+@media (max-width: 767px) {
+  .room-night .walk-track .cta {
+    letter-spacing: 0.14em;
+    padding-inline: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .room-air i {
+    animation-name: waft;
+    animation-timing-function: linear;
+    animation-direction: normal;
+  }
+  .room-air i:nth-of-type(2n) {
+    animation-name: waft-high;
+  }
+}
+
+@keyframes waft {
+  0% {
+    opacity: 0;
+    translate: -9vw 2rem;
+  }
+  15% {
+    opacity: 1;
+  }
+  30% {
+    translate: 1vw -1.5rem;
+  }
+  55% {
+    opacity: 0.55;
+    translate: 11vw 1rem;
+  }
+  80% {
+    opacity: 0.95;
+    translate: 21vw -3rem;
+  }
+  to {
+    opacity: 0;
+    translate: 30vw -1.5rem;
+  }
+}
+
+@keyframes waft-high {
+  0% {
+    opacity: 0;
+    translate: -7vw -1rem;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  35% {
+    translate: 4vw 1.8rem;
+  }
+  65% {
+    opacity: 0.5;
+    translate: 15vw -2.4rem;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+    translate: 28vw -4.5rem;
+  }
+}
+
+.room-night .cta.cta-alt {
+  color: #f6efe2;
+  background: 0 0;
+  border-color: #f6efe2;
+}
+
+.room-wide.room-frame:before {
+  border-radius: 3.5rem 3.5rem 4px 4px;
+}
+
+.room-wide .room-photo {
+  border-radius: 3rem 3rem 0 0;
+}
+
+.room-night {
+  position: relative;
+}
+
+.room-night:before {
+  content: "";
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--violet) 25%,
+    #f0ddff 50%,
+    var(--violet) 75%,
+    transparent
+  );
+  width: min(72%, 52rem);
+  height: 1px;
+  box-shadow: 0 0 12px 1px var(--violet-glow);
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50%;
+}
+
+.motion .room-photo img {
+  animation: 9s ease-in-out infinite alternate living;
+}
+
+.motion li:nth-child(2n) .room-photo img {
+  animation-delay: -4.5s;
+}
+
+@keyframes living {
+  0% {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
